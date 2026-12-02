@@ -1,4 +1,5 @@
 import express from 'express';
+import {businessInfo} from './business-info.js';
 import helmet from 'helmet';
 import {rateLimit} from 'express-rate-limit';
 import {randomBytes,randomUUID,createHmac,timingSafeEqual,createHash} from 'node:crypto';
@@ -19,10 +20,16 @@ const routes={
  '/about':['About us','About Surgical Essence | Surgical Instrument Supplier','Meet Surgical Essence, a surgical instrument business in Sialkot, Pakistan, serving professional distributors, importers and procurement teams.'],
  '/request-quote':['Request a quote','Request a Surgical Instrument Quote | Surgical Essence','Send your instrument list, estimated quantities and sourcing requirements. Request a business quotation without creating an account.'],
  '/quote-list':['Your quote list','Your Instrument Quote List | Surgical Essence','Review your selected instruments and estimated quantities before submitting your quotation request.'],
- '/privacy':['Privacy','Enquiry Privacy Notice | Surgical Essence','How Surgical Essence handles contact information, quotation requirements and local quote-list storage.']
+ '/privacy':['Privacy','Privacy Notice | Surgical Essence','How Surgical Essence handles business enquiries, privacy requests and local quote-list storage.'],
+ '/legal':['Legal & policies','Legal Information & Policies | Surgical Essence','Business identity, privacy, website terms and product information for Surgical Essence.'],
+ '/terms':['Website terms','Website Terms | Surgical Essence','Using the Surgical Essence catalogue and business quotation enquiry service.'],
+ '/quotation-terms':['Quotation & supply','Quotation & Supply Information | Surgical Essence','Details to agree before an order, including payment, delivery, defects and returns.'],
+ '/product-information':['Product information','Product & Regulatory Information | Surgical Essence','Product-specific documentation, professional use and destination-market requirements.'],
+ '/cookies':['Cookies & storage','Cookies & Browser Storage | Surgical Essence','Form-security cookies and browser-local quote-list storage used by this website.']
 };
 export function createApp(options={}) {
  const app=express(),siteUrl=(options.siteUrl||process.env.SITE_URL||(process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:'http://localhost:3000')).replace(/\/$/,'');
+ app.locals.business=businessInfo;
  const production=process.env.NODE_ENV==='production';
  if(production&&!siteUrl.startsWith('https://'))throw new Error('Production SITE_URL must use HTTPS.');
  const dataDir=resolve(options.dataDir||process.env.DATA_DIR||join(root,'data'));
@@ -59,6 +66,7 @@ export function createApp(options={}) {
   const meta=routes[req.path]||['Page not found','Page Not Found | Surgical Essence','The requested page could not be found. Browse instruments or contact Surgical Essence.'];
   res.status(status).render('layout',{view,title:meta[1],description:meta[2],label:meta[0],canonical:siteUrl+req.path,...extra});
  }
+ for(const [path,view] of [['/legal','legal'],['/terms','terms'],['/quotation-terms','quotation-terms'],['/product-information','product-information'],['/cookies','cookies']])app.get(path,(req,res)=>render(req,res,view));
  app.get('/',(req,res)=>render(req,res,'home'));
  app.get('/products',(req,res)=>{
   if(typeof req.query.cat==='string'&&categories.some(c=>c.id===req.query.cat))return res.redirect(301,'/products?category='+encodeURIComponent(req.query.cat));
