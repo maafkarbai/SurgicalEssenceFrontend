@@ -1,9 +1,10 @@
 import pg from 'pg';
+import {postgresConnectionOptions} from './postgres-tls.js';
 import {randomUUID,createHash} from 'node:crypto';
 
 // Separate tables preserve the previous application's database records.
 export function createPostgresStore(connectionString, options={}) {
- const pool=options.pool||new pg.Pool({connectionString,max:3,connectionTimeoutMillis:10000,idleTimeoutMillis:10000});
+ const pool=options.pool||new pg.Pool({...postgresConnectionOptions(connectionString),max:3,connectionTimeoutMillis:10000,idleTimeoutMillis:10000});
  let ready;
  async function ensure(){
   if(!ready)ready=(async()=>{
