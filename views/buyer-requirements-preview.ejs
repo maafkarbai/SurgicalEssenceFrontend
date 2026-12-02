@@ -1,0 +1,10 @@
+<section class="container page-intro"><p class="eyebrow">CSV preview</p><h1>Review your requirements.</h1><p class="lead"><%= previewRows.length %> rows read from <%= uploadName %>. These are your buyer-provided requirements, not verified catalogue specifications. Availability, product matching and final details will be reviewed by our team.</p></section>
+<section class="container section-topless">
+ <%- include('partials/buyer-requirements-table',{rows:previewRows}) %>
+ <form method="post" action="/request-quote/requirements/use" class="requirements-confirm">
+  <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="bulkRequirements" value="<%= JSON.stringify(previewRows) %>">
+  <p><label class="requirements-checkbox"><input type="checkbox" name="confirmRequirements" value="yes" required> I have reviewed these rows and want to include them in my enquiry.</label></p>
+  <div class="actions"><button class="button" type="submit">Use these requirements <%- include('partials/icon',{name:'request-quote'}) %></button><a class="button outline" href="/request-quote/requirements">Choose another CSV</a><a class="text-link" href="/request-quote">Cancel</a></div>
+  <p class="field-help">This step does not send an enquiry. Add your contact details and submit the quotation form next.</p>
+ </form>
+</section>

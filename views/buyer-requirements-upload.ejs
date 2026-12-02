@@ -1,0 +1,12 @@
+<section class="container page-intro narrow"><p class="eyebrow">Bulk sourcing requirements</p><h1>Start with your instrument list.</h1><p class="lead">Upload a CSV, review each row, then add your business details to request a quotation. Uploading or previewing a file does not send an enquiry.</p></section>
+<section class="container requirements-layout section-topless">
+ <div>
+ <% if(csvErrors.length){ %><div class="error-summary" role="alert" tabindex="-1"><h2>Please review the CSV.</h2><ul><% for(const issue of csvErrors){ %><li><%= issue.row?'Row '+issue.row+' · ':'' %><%= issue.column?issue.column+': ':'' %><%= issue.message %></li><% } %></ul></div><% } %>
+ <form action="/request-quote/requirements/preview" method="post" enctype="multipart/form-data" class="requirements-upload">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="field"><label for="requirements-file">Requirements CSV *</label><input type="file" id="requirements-file" name="requirements" accept=".csv,text/csv" required aria-describedby="requirements-file-help"><p class="field-help" id="requirements-file-help">UTF-8 CSV only. Up to <%= limits.maxRows %> rows and 64 KiB. Do not include patient information, passwords or sensitive personal data.</p></div>
+  <button class="button" type="submit">Preview requirements <%- include('partials/icon',{name:'upload'}) %></button>
+ </form><p><a class="text-link" href="/request-quote">Cancel and enter requirements manually</a></p>
+ </div>
+ <aside class="requirements-guide"><h2>Use the CSV template.</h2><p><a class="button outline" href="/request-quote/requirements/template.csv">Download CSV template <%- include('partials/icon',{name:'download'}) %></a></p><p>Replace the example row with your requirements. The <code>quantity</code> column and either <code>reference</code> or <code>product_name</code> column are required. <code>notes</code> is optional.</p><ul><li>Enter a reference or product name on every row.</li><li>Use whole-number quantities from 1 to 1,000,000, or leave the quantity blank to discuss it.</li><li>Keep references as text to preserve leading zeros.</li><li>Use one row per reference. Duplicate references are not automatically combined.</li><li>Put detailed variants or sourcing instructions in notes.</li></ul><p>Excel workbooks, PDFs and images are not accepted by this CSV tool. Your existing browser quote list stays separate.</p><p class="field-help">The raw file is not retained. Confirmed rows are saved only when you send the final enquiry.</p></aside>
+</section>

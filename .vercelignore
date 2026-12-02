@@ -3,6 +3,8 @@ data
 test-results
 .repo-sync
 .repo-publish
+.repo-legal-release
+.repo-db-diagnostics
 .env
 tmp
 output
@@ -12,3 +14,5 @@ Sample Creds.txt
 .env.*
 tests
 assets
+
+.repo-full-release

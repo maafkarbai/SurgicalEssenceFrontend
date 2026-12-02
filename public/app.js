@@ -41,11 +41,11 @@
   for(const [field,label] of [['name','your full name'],['company','your company name'],['country','your country']])if(data[field].trim().length<2)errors[field]=`Enter ${label}.`;
   if(!form.elements.email.validity.valid||!data.email.trim())errors.email='Enter a valid business email.';
   if(!data.buyerType)errors.buyerType='Select your buyer type.';
-  if(!data.products.trim()&&!read().length)errors.products='Enter product names or reference numbers, or add an instrument to your quote list.';
+  if(!data.products.trim()&&!read().length&&!data.bulkRequirements)errors.products='Enter product names or reference numbers, add an instrument to your quote list, or confirm a requirements CSV.';
   if(Object.keys(errors).length){showErrors(errors);return;}
   const status=document.querySelector('#submit-status');button.disabled=true;status.textContent='Sending your enquiry…';document.querySelector('#form-errors').hidden=true;
   try{
-   const response=await fetch('/request-quote',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+   const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
    let result;try{result=await response.json();}catch{throw new Error('The server could not process this request. Please wait a moment and try again.');}
    if(!response.ok||!result.ok){showErrors(result.errors,result.message||'Your request could not be saved. Please try again.');return;}
    write([]);const section=el('section',undefined,'container status-page'),icon=el('span',undefined,'status-icon');icon.append(makeIcon('confirmed'));icon.setAttribute('aria-hidden','true');const heading=el('h1','Your enquiry has been received.');heading.tabIndex=-1;

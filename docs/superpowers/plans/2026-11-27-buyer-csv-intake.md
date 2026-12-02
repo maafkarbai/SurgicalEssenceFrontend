@@ -1,0 +1,28 @@
+# Buyer requirements CSV intake implementation plan
+
+> Implement in the current application with test-first parser, route and consumer changes. The user explicitly requested continuous implementation, verification and tracker updates without deployment.
+
+Goal: complete BI-P3-001a, the tracker-designated next independent task: bounded public buyer CSV upload, validation, preview, confirmation and durable RFQ intake. Do not repeat completed CMS/import/source-review work. P0 cloud activation/XX000 connection and owner evidence remain separate blockers.
+
+Architecture: Express/EJS, the installed csv-parse and Multer packages, current CSRF/origin checks, existing SQLite/PostgreSQL RFQ payload/outbox and private sales/account views. No new service, dependency, catalogue mutation, persistent raw upload or native XLSX/PDF support.
+
+Contract and limits:
+
+- CSV UTF-8 (optional BOM), at most 65,536 bytes, 100 non-empty data rows; headers reference, product_name, quantity, notes. Quantity header and at least reference or product_name header required. Name/notes may be omitted; unknown/duplicate headers rejected.
+- Canonical `bulkRequirements`: array of `{reference:string<=100,name:string<=200,quantity:integer 1..1000000|null,notes:string<=500}`. Each row needs reference or name. Reference/name exclude control/newline characters; notes allow normal multiline text. Preserve leading-zero references. Duplicate non-empty references rejected without auto-summing. These are buyer-provided requirements, never verified catalogue facts. Structured JSON also capped at 65,536 UTF-8 bytes.
+- `src/buyer-requirements.js` exports `parseBuyerRequirementsCsv(buffer)` and `validateBuyerRequirements(value)` returning `{rows,errors}` (errors array `{row,column,message}`), `BUYER_CSV_LIMITS`, and `buyerRequirementsTemplate()`. Parse errors are safe/public messages, not raw input/stack. Empty optional final-form field remains absent from legacy payloads.
+- GET `/request-quote/requirements`: upload form and template link. GET `/request-quote/requirements/template.csv`: real template download. POST `/request-quote/requirements/preview`: memory-only multipart CSV, CSRF+origin, bounded fields/file, rate limit; no database writes. POST `/request-quote/requirements/use`: explicit confirmation, revalidation, render existing RFQ form with canonical rows. POST `/request-quote/requirements/submit`: existing shared RFQ handler, CSRF, durable limits, validation, duplicate/conflict handling and stored-success semantics.
+- Ordinary RFQs keep their 32KiB parser limits. Bulk confirmation/final endpoints allow bounded 512KiB form encoding / 256KiB JSON; validated structured rows stay within the 64KiB budget. These budgets cover encoding and existing schema-bounded enquiry fields. Require explicit confirmation when structured rows are present. Revalidate at final acceptance; client preview data is untrusted.
+- Preview/confirmation pages and private upload endpoints are no-store/noindex, never added to sitemap. File selection/preview/confirmation never creates catalogue, enquiry or publication rows. Only final RFQ acceptance stores canonical requirements.
+
+Tasks:
+
+1. Back up touched source and record read-only business-record hashes. Build strict parser/template/structured validation tests (red → green).
+2. Add public routes and EJS upload/preview confirmation; extend RFQ validation and existing form/client behavior. Test no-write preview, CSV errors, UTF-8, limits, CSRF/origin, missing confirmation, tampering, successful persistence/idempotency, old forms and private-route separation.
+3. Preserve structured rows in admin detail/export, account history and notification acceptance. Test actual stored payload fidelity/escaping/formula-safe export on SQLite/PostgreSQL without real email. Existing notification JSON already carries all payload fields; do not activate mail.
+4. Run relevant and complete server suites, browser upload/preview/confirm/final flow with and without JavaScript, mobile/desktop light-mode and accessibility checks. Perform actual production-mode startup/template checks: this Express/EJS app has no compilation/build command; report that explicitly rather than inventing a successful build.
+5. Independent review, fix material findings, reconcile completed local consolidation capabilities in the existing tracker, update requirements/decisions/results and operator guide. Recheck real business hashes. No push, external environment edit, deployment, mail or real business-data mutation.
+
+Review focus: bounded decoding/record counts; formula/XSS literals; whitespace/duplicate/leading-zero fidelity; honest unknown-reference handling; no privilege or source-review bypass; explicit confirmation and final validation; payload limits/body parser error handling; immutable accepted ownership and deduplication; admin/account visibility without cross-buyer leakage; no raw CSV retention. Normal quote-list/manual/no-JS behavior must remain intact.
+
+Completion ledger, 27 November: all five tasks completed. Parser/route/consumer tests passed; full suite 149/149; syntax check passed; existing browser suite 45 responsive/18 axe/36 links and CSV suite 6 responsive/6 axe plus JS/no-JS journeys passed. Production-mode validation compiled 43 EJS templates and checked 10 pages plus full CSV workflow; no separate build script exists. Independent review's transport-overhead finding reproduced red then fixed green, with oversized rejection and ordinary limits preserved; follow-up review found no remaining material issue. Read-only hashes of all five real business tables match the baseline. Tracker/requirements/results/decisions/guide updated. No deployment or push.
