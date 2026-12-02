@@ -17,5 +17,6 @@ test('production policies describe deployed features without advertising unavail
  const dir=mkdtempSync(join(tmpdir(),'se-legal-release-')),{app,db}=createApp({dataDir:dir,siteUrl:'http://localhost:3000'});t.after(()=>{db.close();rmSync(dir,{recursive:true,force:true});});
  const privacy=await request(app).get('/privacy');assert.match(privacy.text,/Ahmed Bilal/);assert.match(privacy.text,/fixed retention period has not yet been adopted/);assert.doesNotMatch(privacy.text,/Optional buyer account|raw CSV|password hash|se_newsletter/);
  const cookies=await request(app).get('/cookies');assert.match(cookies.text,/se_csrf/);assert.match(cookies.text,/surgical-essence-quote-v1/);assert.doesNotMatch(cookies.text,/se_buyer|se_admin|se_newsletter|href="\/account/);
+ assert.doesNotMatch((await request(app).get('/legal')).text,/accounts|sign-in/);
  for(const path of paths){const r=await request(app).get(path);assert.doesNotMatch(r.text,/href="\/(?:account|newsletter|distributor|contact|catalog)(?:["/?])/);}
 });
