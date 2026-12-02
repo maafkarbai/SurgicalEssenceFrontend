@@ -17,9 +17,9 @@ export function createProbeHandler({env=process.env,Client=pg.Client}={}){return
  if(req.method!=='GET'){res.statusCode=405;return res.end(JSON.stringify({ok:false}));}
  const results=[];
  for(const key of ['DATABASE_URL','DIRECT_URL']){
-  const value=env[key],result={key,...metadata(value)};if(!value){results.push(result);continue;}
+  const value=env[key],result={key,...metadata(value)};const expectedProject=req.headers['x-expected-project'];if(value&&typeof expectedProject==='string'&&/^[a-z0-9]{1,64}$/.test(expectedProject)){try{result.projectMatchesExpected=decodeURIComponent(new URL(value).username).endsWith('.'+expectedProject);}catch{result.projectMatchesExpected=false;}}if(!value){results.push(result);continue;}
   let client,phase='construct';
-  try{client=new Client({connectionString:value,connectionTimeoutMillis:6000,query_timeout:4000,statement_timeout:3000});phase='connect';await client.connect();phase='read';await client.query('BEGIN READ ONLY');await client.query('SELECT 1 AS ok');const info=await client.query("SELECT has_schema_privilege(current_user,'public','USAGE') AS schema_usage, has_schema_privilege(current_user,'public','CREATE') AS schema_create, to_regclass('public.se_rfqs')::text AS rfq_table, to_regclass('public.se_cms_products')::text AS product_table");result.ok=true;result.access=info.rows[0];await client.query('ROLLBACK');}
+  try{client=new Client({connectionString:value,connectionTimeoutMillis:6000,query_timeout:4000,statement_timeout:3000});phase='connect';await client.connect();phase='read';await client.query('BEGIN READ ONLY');await client.query('SELECT 1 AS ok');const info=await client.query("SELECT COALESCE((SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()),false) AS tls, has_schema_privilege(current_user,'public','USAGE') AS schema_usage, has_schema_privilege(current_user,'public','CREATE') AS schema_create, to_regclass('public.se_rfqs')::text AS rfq_table, to_regclass('public.se_cms_products')::text AS product_table");result.ok=true;result.access=info.rows[0];await client.query('ROLLBACK');}
   catch(error){result.ok=false;result.phase=phase;result.error=safeError(error,value);}
   finally{if(client)try{await client.end();}catch{}}
   results.push(result);
