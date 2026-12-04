@@ -1,3 +1,4 @@
+import {logger} from './logger.js';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {createNotificationTransport} from './notifications.js';
 import net from 'node:net';
@@ -49,10 +50,10 @@ export function createCloudNotificationHandler({store,env=process.env,transportF
    finally{clearTimeout(timer);transport?.close();}
    const acknowledged=await store.finishNotification(claim.reference,claim.token,outcome);
    if(!acknowledged)throw unavailable();
-   if(outcome!=='sent')console.error(JSON.stringify({event:'rfq_notification_retry',reference:claim.reference,code:outcome}));
+   if(outcome!=='sent')logger.error({event:'rfq_notification_retry',reference:claim.reference,code:outcome});
    return res.json({ok:true,processed:1,sent:outcome==='sent'?1:0,retry:outcome==='sent'?0:1});
   }catch{
-   console.error(JSON.stringify({event:'cloud_outbox_unavailable'}));
+   logger.error({event:'cloud_outbox_unavailable'});
    return res.status(503).json({ok:false,message:'Notification worker unavailable.'});
   }finally{clearTimeout(timer);}
  };

@@ -1,3 +1,4 @@
+import {logger,safeErrorCode} from '../logger.js';
 import express from 'express';
 
 export function createBulkPublishRouter({repo}){
@@ -15,7 +16,7 @@ export function createBulkPublishRouter({repo}){
  router.use((error,req,res,next)=>{
   if(res.headersSent)return next(error);
   const expected=error.status>=400&&error.status<500;
-  if(!expected)console.error('Bulk publishing unavailable:',/^[A-Z0-9_]+$/.test(error.code||'')?error.code:'STORAGE_ERROR');
+  if(!expected)(req.log||logger).error({event:'bulk_publish_failed',code:safeErrorCode(error,'STORAGE_ERROR')});
   res.status(expected?error.status:503).json({error:expected?error.message:'Publishing could not be completed. Reload the page to check progress and resume.'});
  });
  return router;

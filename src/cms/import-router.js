@@ -1,3 +1,4 @@
+import {logger,safeErrorCode} from '../logger.js';
 import express from 'express';
 import multer from 'multer';
 import { createImportService, IMPORT_LIMITS } from './import-service.js';
@@ -32,7 +33,7 @@ export function createImportRouter({ service, repo, media, secret } = {}) {
     if (res.headersSent) return next(error);
     const expected = error.status >= 400 && error.status < 500;
     const limited = error.code === 'LIMIT_FILE_SIZE';
-    if (!expected && !limited) console.error('Import request failed:', /^[A-Z0-9_]+$/.test(error.code || '') ? error.code : 'IMPORT_UNAVAILABLE');
+    if (!expected && !limited) (req.log||logger).error({event:'import_request_failed',code:safeErrorCode(error,'IMPORT_UNAVAILABLE')});
     res.status(limited ? 413 : expected ? error.status : 503).json({ error: limited ? 'CSV files must be no larger than 4 MiB.' : expected ? error.message : 'Import could not be completed. Refresh history and retry.' });
   });
   return router;

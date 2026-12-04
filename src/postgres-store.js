@@ -1,10 +1,13 @@
 import pg from 'pg';
+import {logger,safeErrorCode} from './logger.js';
 import {postgresConnectionOptions} from './postgres-tls.js';
 import {randomUUID,createHash} from 'node:crypto';
 
 // Separate tables preserve the previous application's database records.
 export function createPostgresStore(connectionString, options={}) {
  const pool=options.pool||new pg.Pool({...postgresConnectionOptions(connectionString),max:3,connectionTimeoutMillis:10000,idleTimeoutMillis:10000});
+ // Idle clients can fail outside a query; pg requires an error listener.
+ pool.on('error',error=>(options.logger||logger).error({event:'postgres_pool_error',code:safeErrorCode(error,'DATABASE_UNAVAILABLE')}));
  let ready;
  async function ensure(){
   if(!ready)ready=(async()=>{

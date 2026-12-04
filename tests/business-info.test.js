@@ -5,6 +5,7 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createApp} from '../src/app.js';
+import {createLogger} from '../src/logger.js';
 
 // A contact correction must reach pages, structured data and failure paths together.
 const corrected={name:'Surgical Essence',email:'procurement@example.com',phone:'+92 300 123 4567',phoneHref:'+923001234567',address:{street:'Suite 10',city:'Test City',region:'Test Region',country:'Pakistan',postalCode:'54321'}};
@@ -52,12 +53,11 @@ test('catalogue startup failure keeps the central contact available and escapes 
 });
 
 test('catalogue startup failures log a diagnostic code without connection secrets',async t=>{
- const {app,cms}=setup(t),records=[],original=console.error;
- console.error=value=>records.push(String(value));
- try{
+ const records=[];
+ const logger=createLogger({level:'info'},{write(value){records.push(String(value));}});
+ const {app,cms}=setup(t,{logger});
   cms.ready=async()=>{throw Object.assign(new Error('private database connection details'),{code:'42P01'});};
   assert.equal((await request(app).get('/products')).status,503);
   assert.ok(records.some(record=>JSON.parse(record).event==='catalogue_startup_failed'&&JSON.parse(record).code==='42P01'));
   assert.doesNotMatch(records.join(' '),/private database connection details/);
- }finally{console.error=original;}
 });

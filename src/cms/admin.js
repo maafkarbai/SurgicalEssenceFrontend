@@ -1,3 +1,4 @@
+import {logger,safeErrorCode} from '../logger.js';
 import express from 'express';
 import { createImportRouter } from './import-router.js';
 import { createBulkPublishRouter } from './bulk-publish-router.js';
@@ -89,6 +90,6 @@ export function createAdminRouter({ repo, secret, production = false, media, pre
   router.get('/media', async (req, res) => render(res, 'media', { images: media?.list ? await media.list() : [] }));
   if (media?.upload) router.post('/media/upload', ...media.upload);
   if (media?.remove) router.post('/media/:id/delete', media.remove);
-  router.use((error, req, res, next) => { console.error('Admin operation failed:', error.message); if (res.headersSent) return next(error); fail(res, error); });
+  router.use((error, req, res, next) => { (req.log||logger).error({event:'admin_operation_failed',code:safeErrorCode(error)}); if (res.headersSent) return next(error); fail(res, error); });
   return router;
 }

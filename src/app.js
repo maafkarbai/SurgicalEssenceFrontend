@@ -1,4 +1,6 @@
 import express from 'express';
+import compression from 'compression';
+import {logger as defaultLogger,safeErrorCode} from './logger.js';
 import ejs from 'ejs';
 import {businessInfo} from './business-info.js';
 import {createSeo,listingMetadata} from './seo.js';
@@ -45,7 +47,14 @@ const routes={
  '/cookies':['Cookies & storage','Cookies & Browser Storage | Surgical Essence','Security cookies, buyer sessions, newsletter form protection and local quote-list storage used by this website.']
 };
 export function createApp(options={}) {
+ const logger=options.logger||defaultLogger;
  const app=express(),siteUrl=(options.siteUrl||process.env.SITE_URL||(process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:'http://localhost:3000')).replace(/\/$/,'');
+ app.use((req,res,next)=>{
+  const started=performance.now();
+  req.log=logger.child({requestId:randomUUID()});
+  res.once('finish',()=>req.log[res.statusCode>=500?'error':'info']({event:'http_request',method:req.method,route:req.route?.path||'unmatched',status:res.statusCode,durationMs:Math.round((performance.now()-started)*100)/100}));
+  next();
+ });
  app.locals.business=businessInfo;
  const whatsappNumber=String(options.whatsappNumber||process.env.WHATSAPP_NUMBER||'').replace(/[+\s()-]/g,'');
  app.locals.whatsappUrl=/^[1-9]\d{7,14}$/.test(whatsappNumber)?`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello, I would like to discuss surgical instrument sourcing.')}`:null;
@@ -54,7 +63,7 @@ export function createApp(options={}) {
  const dataDir=resolve(options.dataDir||process.env.DATA_DIR||join(root,'data'));
  const cloud=Boolean(process.env.VERCEL)&&!options.dataDir;
  const databaseUrl=/^postgres(ql)?:/.test(process.env.DATABASE_URL||'')?process.env.DATABASE_URL:process.env.DIRECT_URL;
- const db=options.store||(cloud?createPostgresStore(databaseUrl):openStore(dataDir)),secretFile=join(dataDir,'csrf.secret');
+ const db=options.store||(cloud?createPostgresStore(databaseUrl,{logger}):openStore(dataDir)),secretFile=join(dataDir,'csrf.secret');
  let secret;
  if(cloud){
   if(!process.env.CSRF_SECRET&&!databaseUrl)throw new Error('Configure DATABASE_URL and CSRF_SECRET for Vercel.');
@@ -69,6 +78,12 @@ export function createApp(options={}) {
  const seo=createSeo({cms,siteUrl,publicPaths:Object.keys(routes),extraEntries:async()=> (await engagement.pressSitemap()).map(item=>({path:'/press-releases/'+encodeURIComponent(item.slug),updatedAt:item.updatedAt,status:'published'}))});
  app.use(seo.middleware);
  app.disable('x-powered-by');app.set('trust proxy',Number(process.env.TRUST_PROXY_HOPS||0));
+ // Vercel compresses at the CDN. Other Node hosts can opt out when a proxy handles it.
+ const compressionEnabled=options.compressionEnabled??(process.env.COMPRESSION_ENABLED?process.env.COMPRESSION_ENABLED==='true':!process.env.VERCEL);
+ if(compressionEnabled)app.use(compression({threshold:1024,filter(req,res){
+  if(!['GET','HEAD'].includes(req.method)||/^\/(admin|account|request-quote|internal)(\/|$)/i.test(req.path)||res.hasHeader('Set-Cookie')||/\bno-store\b/i.test(res.getHeader('Cache-Control')||''))return false;
+  return compression.filter(req,res);
+ }}));
  app.set('view engine','ejs');app.set('views',join(root,'views'));
  app.use(helmet({referrerPolicy:{policy:'strict-origin-when-cross-origin'},contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'",'data:','blob:',...(/^[a-z0-9-]+\.public\.blob\.vercel-storage\.com$/.test(process.env.BLOB_PUBLIC_HOST||'')?['https://'+process.env.BLOB_PUBLIC_HOST]:[])],fontSrc:["'self'"],formAction:["'self'"],upgradeInsecureRequests:production?[]:null}},strictTransportSecurity:production?undefined:false}));
  // Scheduled worker runs before catalogue readiness/body parsing; it accepts no buyer-supplied payload.
@@ -92,7 +107,7 @@ export function createApp(options={}) {
     res.locals.products=featured.items.length?featured.items:(await cms.products({limit:1})).items;
    }
    next();
-  }catch(error){console.error(JSON.stringify({event:'catalogue_startup_failed',code:/^[A-Z0-9_]{1,40}$/.test(error?.code||'')?error.code:'UNAVAILABLE',reason:/tenant or user not found/i.test(error?.message||'')?'TENANT_NOT_FOUND':/circuit breaker/i.test(error?.message||'')?'CONNECTION_REJECTED':/password authentication failed/i.test(error?.message||'')?'AUTHENTICATION_FAILED':/ssl|tls/i.test(error?.message||'')?'TLS_REQUIRED':/dbhandler|pooler|pool|connection|authentication query/i.test(error?.message||'')?'POOLER_FAILURE':/endpoint|disabled|paused/i.test(error?.message||'')?'ENDPOINT_UNAVAILABLE':/read.?only/i.test(error?.message||'')?'READ_ONLY_DATABASE':/multiple commands|prepared|protocol/i.test(error?.message||'')?'QUERY_PROTOCOL':/not supported|unsupported/i.test(error?.message||'')?'UNSUPPORTED_OPERATION':'DATABASE_UNAVAILABLE'}));if(req.get('Accept')?.includes('application/json'))return res.status(503).json({ok:false,message:'Catalogue temporarily unavailable. Please try again shortly.'});res.status(503).type('html').send(`<h1>Catalogue temporarily unavailable</h1><p>Please try again shortly or contact ${ejs.escapeXML(app.locals.business.email)}.</p>`);}
+  }catch(error){req.log.error({event:'catalogue_startup_failed',code:/^[A-Z0-9_]{1,40}$/.test(error?.code||'')?error.code:'UNAVAILABLE',reason:/tenant or user not found/i.test(error?.message||'')?'TENANT_NOT_FOUND':/circuit breaker/i.test(error?.message||'')?'CONNECTION_REJECTED':/password authentication failed/i.test(error?.message||'')?'AUTHENTICATION_FAILED':/ssl|tls/i.test(error?.message||'')?'TLS_REQUIRED':/dbhandler|pooler|pool|connection|authentication query/i.test(error?.message||'')?'POOLER_FAILURE':/endpoint|disabled|paused/i.test(error?.message||'')?'ENDPOINT_UNAVAILABLE':/read.?only/i.test(error?.message||'')?'READ_ONLY_DATABASE':/multiple commands|prepared|protocol/i.test(error?.message||'')?'QUERY_PROTOCOL':/not supported|unsupported/i.test(error?.message||'')?'UNSUPPORTED_OPERATION':'DATABASE_UNAVAILABLE'});if(req.get('Accept')?.includes('application/json'))return res.status(503).json({ok:false,message:'Catalogue temporarily unavailable. Please try again shortly.'});res.status(503).type('html').send(`<h1>Catalogue temporarily unavailable</h1><p>Please try again shortly or contact ${ejs.escapeXML(app.locals.business.email)}.</p>`);}
  });
  app.use((req,res,next)=>{
   const cookie=req.headers.cookie?.split(';').map(s=>s.trim()).find(s=>s.startsWith('se_csrf='))?.slice(8);
@@ -179,7 +194,7 @@ export function createApp(options={}) {
    return render(req,res,'success',{reference:saved.reference,noindex:true},saved.duplicate?200:201);
   } catch(e){
    if(e.code==='CONFLICT')return fail(409,'This request was already submitted with different details. Reload the form to start a new enquiry.');
-   console.error(JSON.stringify({event:'rfq_storage_failed',code:typeof e.code==='string'?e.code:'unknown'}));return fail(503,`Your request could not be saved. Please try again or email ${app.locals.business.email}.`);
+   req.log.error({event:'rfq_storage_failed',code:safeErrorCode(e)});return fail(503,`Your request could not be saved. Please try again or email ${app.locals.business.email}.`);
   }
  });
  const redirects={'/favicon.ico':'/favicon.svg','/catalogue':'/catalog','/quality-control':'/quality','/certifications':'/quality','/distributors':'/distributor','/privacy-policy':'/privacy','/sitemap':'/sitemap.xml'};
@@ -190,7 +205,7 @@ export function createApp(options={}) {
  app.use((req,res)=>render(req,res,'not-found',{noindex:true},404));
  app.use((err,req,res,next)=>{
   const tooLarge=err.type==='entity.too.large';
-  console.error(JSON.stringify({event:tooLarge?'payload_limit':'request_error'}));
+  req.log.error({event:tooLarge?'payload_limit':'request_error'});
   if(req.get('Accept')?.includes('application/json'))return res.status(tooLarge?413:500).json({ok:false,message:'Unable to process this request.'});
   // Body-parser errors occur before locals are assigned.
   res.status(tooLarge?413:500).type('html').send(`<html lang="en"><title>Request could not be processed</title><h1>${tooLarge?'Request too large':'Request could not be processed'}</h1><p>Please shorten your message and try again.</p><a href="/request-quote">Return to the enquiry form</a></html>`);
