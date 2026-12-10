@@ -4,6 +4,7 @@ import {logger as defaultLogger,safeErrorCode} from './logger.js';
 import ejs from 'ejs';
 import {businessInfo} from './business-info.js';
 import {createSeo,listingMetadata} from './seo.js';
+import {publicCatalogue} from './public-catalogue.js';
 import helmet from 'helmet';
 import {rateLimit} from 'express-rate-limit';
 import {randomBytes,randomUUID,createHmac,timingSafeEqual,createHash} from 'node:crypto';
@@ -29,7 +30,7 @@ import {validateBuyerRequirements} from './buyer-requirements.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const routes={
  '/contact':['Contact','Contact Surgical Essence | Business Enquiries','Contact Surgical Essence about surgical instrument sourcing, product references, documentation and business quotations.'],
- '/catalog':['Catalogues','Surgical Instrument PDF Catalogues | Surgical Essence','Browse surgical, dental, ophthalmic, beauty and single-use instrument PDF catalogues. Send references to discuss sourcing and documentation.'],
+ '/catalog':['Catalogues','Surgical Instruments Catalogue 2026 | Searchable PDF | Surgical Essence','Download the 607-page surgical instruments catalogue with 3,407 original references, searchable specifications and paired tables. Browse other instrument catalogues.'],
  '/distributor':['Distribution','Surgical Instrument Distribution Enquiries | Surgical Essence','Discuss surgical instrument sourcing for your distribution business. Share your territories, instrument ranges and purchasing requirements.'],
  '/press-releases':['Press releases','News & Press Releases | Surgical Essence','Read published news and updates from Surgical Essence.'],
  '/':['Home','Wholesale Surgical Instruments | Surgical Essence',business=>`Surgical instrument sourcing for distributors, importers and private-label buyers. Explore catalogues and request a business quotation from ${business.address.city}, ${business.address.country}.`],
@@ -56,6 +57,7 @@ export function createApp(options={}) {
   next();
  });
  app.locals.business=businessInfo;
+ app.locals.publicCatalogue=publicCatalogue;
  const whatsappNumber=String(options.whatsappNumber||process.env.WHATSAPP_NUMBER||'').replace(/[+\s()-]/g,'');
  app.locals.whatsappUrl=/^[1-9]\d{7,14}$/.test(whatsappNumber)?`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello, I would like to discuss surgical instrument sourcing.')}`:null;
  const production=process.env.NODE_ENV==='production';
@@ -75,7 +77,10 @@ export function createApp(options={}) {
  const cms=createCmsStore({db,cloud});
  const engagement=createEngagementStore({db,acceptedQuotes:true}),salesRepo=createSalesStore({db,cloud}),newsletter=createNewsletterStore({db});
  const media=createMediaService({repo:cms,dataDir,cloud});
- const seo=createSeo({cms,siteUrl,publicPaths:Object.keys(routes),extraEntries:async()=> (await engagement.pressSitemap()).map(item=>({path:'/press-releases/'+encodeURIComponent(item.slug),updatedAt:item.updatedAt,status:'published'}))});
+ const seo=createSeo({cms,siteUrl,publicPaths:Object.keys(routes),extraEntries:async()=> [
+  {path:publicCatalogue.path,updatedAt:publicCatalogue.updatedAt,status:'published'},
+  ...(await engagement.pressSitemap()).map(item=>({path:'/press-releases/'+encodeURIComponent(item.slug),updatedAt:item.updatedAt,status:'published'}))
+ ]});
  app.use(seo.middleware);
  app.disable('x-powered-by');app.set('trust proxy',Number(process.env.TRUST_PROXY_HOPS||0));
  // Vercel compresses at the CDN. Other Node hosts can opt out when a proxy handles it.
