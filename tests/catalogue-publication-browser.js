@@ -18,7 +18,7 @@ try{
  const context=await browser.newContext();const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
  for(const width of [320,375,768,1440]){
   await page.setViewportSize({width,height:900});
-  const response=await page.goto(base+'/catalog');assert.equal(response.status(),200);
+  const response=await page.goto(base+'/catalog',{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Overflow at '+width);
   assert.equal(await page.locator('h1').count(),1);
@@ -35,8 +35,8 @@ try{
   assert.equal(await page.locator('a[href="/documents/surgical-essence-full-surgical-instruments-2026.pdf"]').count(),1);
   assert.equal(await page.getByRole('heading',{name:'Browse the instrument chapters'}).count(),0);
   const preview=page.locator('iframe.catalogue-pdf');
-  assert.equal(await preview.getAttribute('title'),'Full surgical instruments catalogue PDF');
-  assert.equal(await preview.getAttribute('src'),'/documents/surgical-essence-full-surgical-instruments-2026.pdf#page=1&zoom=page-width&navpanes=0');
+  assert.equal(await preview.getAttribute('title'),'Full surgical instruments catalogue — Google Drive PDF viewer');
+  assert.equal(await preview.getAttribute('src'),'https://drive.google.com/file/d/1yqmG7qLUkVtrU6sd884BhUK1l5hBpw1F/preview');
   const pdfBox=await preview.boundingBox(),detailsBox=await page.locator('.catalogue-details').boundingBox();
   if(width>900)assert.ok(pdfBox.x+pdfBox.width<=detailsBox.x,'PDF appears left of details');
   else assert.ok(pdfBox.y+pdfBox.height<=detailsBox.y,'Details stack below PDF');

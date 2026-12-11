@@ -90,7 +90,7 @@ export function createApp(options={}) {
   return compression.filter(req,res);
  }}));
  app.set('view engine','ejs');app.set('views',join(root,'views'));
- app.use(helmet({referrerPolicy:{policy:'strict-origin-when-cross-origin'},contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'",'data:','blob:',...(/^[a-z0-9-]+\.public\.blob\.vercel-storage\.com$/.test(process.env.BLOB_PUBLIC_HOST||'')?['https://'+process.env.BLOB_PUBLIC_HOST]:[])],fontSrc:["'self'"],formAction:["'self'"],upgradeInsecureRequests:production?[]:null}},strictTransportSecurity:production?undefined:false}));
+ app.use(helmet({referrerPolicy:{policy:'strict-origin-when-cross-origin'},contentSecurityPolicy:{directives:{defaultSrc:["'self'"],frameSrc:["'self'","https://drive.google.com"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'",'data:','blob:',...(/^[a-z0-9-]+\.public\.blob\.vercel-storage\.com$/.test(process.env.BLOB_PUBLIC_HOST||'')?['https://'+process.env.BLOB_PUBLIC_HOST]:[])],fontSrc:["'self'"],formAction:["'self'"],upgradeInsecureRequests:production?[]:null}},strictTransportSecurity:production?undefined:false}));
  // Scheduled worker runs before catalogue readiness/body parsing; it accepts no buyer-supplied payload.
  app.all('/internal/rfq-notifications',createCloudNotificationHandler({store:db,env:options.notificationEnv||process.env,transportFactory:options.notificationTransportFactory}));
  app.use(express.static(join(root,'public'),{maxAge:production?'1d':0,index:false,dotfiles:'deny'}));

@@ -27,6 +27,9 @@ test('catalogue landing page exposes the full edition and preserves original tec
  const page=await request(app).get('/catalog');
  assert.equal(page.status,200);assert.doesNotMatch(page.headers['x-robots-tag']||'',/noindex|none/);
  assert.match(page.text,new RegExp('href="'+path+'"'));
+ assert.ok(page.text.includes('src="https://drive.google.com/file/d/1yqmG7qLUkVtrU6sd884BhUK1l5hBpw1F/preview"'));
+ assert.ok(page.headers['content-security-policy'].includes("frame-src 'self' https://drive.google.com"));
+ assert.ok(page.headers['content-security-policy'].includes("script-src 'self';"));
  assert.match(page.text,/607 pages/);assert.match(page.text,/3,407/);assert.match(page.text,/11 December 2026/);assert.match(page.text,/<time datetime="2026-12-11">/);
  assert.match(page.text,/rel="canonical" href="https:\/\/surgicalessence.com\/catalog"/);
  for(const original of ['surgical.pdf','dental.pdf','Ophthalmic.pdf','beauty.pdf','singleuse.pdf'])assert.ok(page.text.includes('href="/documents/'+original+'"'),original);
