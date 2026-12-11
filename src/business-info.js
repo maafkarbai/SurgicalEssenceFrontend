@@ -8,5 +8,10 @@ export const businessInfo=Object.freeze({
  email:'info@surgicalessence.com',
  phone:'+92 303 602 9756',
  phoneHref:'+923036029756',
+ // Both numbers confirmed for calls and WhatsApp by the user on 11 December 2026.
+ phones:Object.freeze([
+  Object.freeze({number:'+92 309 475 1176',href:'+923094751176',whatsappUrl:'https://wa.me/923094751176'}),
+  Object.freeze({number:'+92 303 602 9756',href:'+923036029756',whatsappUrl:'https://wa.me/923036029756'})
+ ]),
  address:Object.freeze({street:'Industrial Estate',city:'Sialkot',region:'Punjab',country:'Pakistan',postalCode:'51310'})
 });

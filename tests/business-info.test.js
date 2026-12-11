@@ -61,3 +61,18 @@ test('catalogue startup failures log a diagnostic code without connection secret
   assert.ok(records.some(record=>JSON.parse(record).event==='catalogue_startup_failed'&&JSON.parse(record).code==='42P01'));
   assert.doesNotMatch(records.join(' '),/private database connection details/);
 });
+
+test('both published numbers have telephone and WhatsApp links across public contact surfaces',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'se-phone-contacts-'));
+ const {app,db}=createApp({dataDir:dir,siteUrl:'https://surgicalessence.com'});
+ t.after(()=>{db.close();rmSync(dir,{recursive:true,force:true});});
+ for(const path of ['/','/contact','/about','/request-quote','/legal','/catalog']){
+  const response=await request(app).get(path);assert.equal(response.status,200,path);
+  for(const number of ['923094751176','923036029756']){
+   assert.ok(response.text.includes('href="tel:+'+number+'"'),path+' telephone '+number);
+   assert.ok(response.text.includes('href="https://wa.me/'+number+'"'),path+' WhatsApp '+number);
+  }
+  assert.ok(response.text.includes('+92 309 475 1176'),path);
+  assert.ok(response.text.includes('+92 303 602 9756'),path);
+ }
+});

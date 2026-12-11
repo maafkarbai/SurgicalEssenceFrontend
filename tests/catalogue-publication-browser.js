@@ -30,6 +30,16 @@ try{
    report.accessibility.push({width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
    assert.equal(axe.violations.length,0,JSON.stringify(report.accessibility));
    await page.screenshot({path:out+`/catalog-${width}.png`,fullPage:true});
+   await page.goto(base+'/contact');await page.evaluate(()=>document.fonts.ready);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Contact overflow at '+width);
+   for(const number of ['923094751176','923036029756']){
+    assert.ok(await page.locator(`a[href="tel:+${number}"]`).count());
+    assert.ok(await page.locator(`a[href="https://wa.me/${number}"]`).count());
+   }
+   const contactsAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+   report.accessibility.push({width,path:'/contact',violations:contactsAxe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
+   assert.equal(contactsAxe.violations.length,0,JSON.stringify(report.accessibility));
+   await page.screenshot({path:out+`/contact-${width}.png`,fullPage:true});
   }
  }
  const nojs=await browser.newContext({javaScriptEnabled:false});
