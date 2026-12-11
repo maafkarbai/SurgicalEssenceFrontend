@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import {createApp} from '../src/app.js';
 
 const path='/documents/surgical-essence-full-surgical-instruments-2026.pdf';
-const sha='366e779b34f385c7697ead1eb403282dabdbfcc6ecbc0d30ce034cde6fa9ec61';
+const sha='e2c4c082bbc1f5000a5b2b272ce00b388243ddd01a42c636cef6ce60aa444250';
 const dir=mkdtempSync(join(tmpdir(),'se-catalogue-publication-'));
 const {app,db}=createApp({dataDir:dir,siteUrl:'https://surgicalessence.com'});
 after(()=>{db.close();rmSync(dir,{recursive:true,force:true});});
