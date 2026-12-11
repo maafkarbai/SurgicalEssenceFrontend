@@ -11,7 +11,7 @@ const dir=external?null:mkdtempSync(join(tmpdir(),'se-catalogue-browser-'));
 const instance=external?null:createApp({dataDir:dir,siteUrl:'http://127.0.0.1:3116'});
 const server=instance?.app.listen(3116,'127.0.0.1');
 const base=external||'http://127.0.0.1:3116';
-const out=external?'test-results/catalogue-publication-live':'test-results/catalogue-publication-local';mkdirSync(out,{recursive:true});
+const out=external&&!/^http:\/\/(127\.0\.0\.1|localhost)(:|\/)/.test(external)?'test-results/catalogue-publication-live':'test-results/catalogue-publication-local';mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL||'msedge'});
 const errors=[],report={base,responsive:[],accessibility:[],errors};
 try{
@@ -22,14 +22,35 @@ try{
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Overflow at '+width);
   assert.equal(await page.locator('h1').count(),1);
+  assert.equal(await page.locator('.catalogue-details h1').textContent(),'Full surgical instruments catalogue.');
+  assert.equal(await page.getByRole('link',{name:'Search online instruments'}).count(),0);
+  assert.equal(await page.locator('.page-intro').count(),0);
+  assert.equal(await page.getByRole('navigation',{name:'Breadcrumb',exact:true}).count(),1);
+  assert.equal(await page.locator('.catalogue-details .catalogue-breadcrumbs').count(),1);
+  assert.equal(await page.locator('#main > .breadcrumbs').count(),0);
+  const crumbBox=await page.locator('.catalogue-breadcrumbs').boundingBox();
+  const labelBox=await page.locator('.catalogue-details .eyebrow').boundingBox();
+  assert.ok(crumbBox.y+crumbBox.height<=labelBox.y,'Breadcrumb is above Reference library');
+  assert.equal(await page.locator('.catalogue-details .eyebrow').evaluate(el=>getComputedStyle(el).color),'rgb(0, 104, 183)');
   assert.equal(await page.locator('a[href="/documents/surgical-essence-full-surgical-instruments-2026.pdf"]').count(),1);
-  assert.equal(await page.locator('a[href^="/documents/surgical-essence-full-surgical-instruments-2026.pdf#page="]').count(),15);
+  assert.equal(await page.getByRole('heading',{name:'Browse the instrument chapters'}).count(),0);
+  const preview=page.locator('iframe.catalogue-pdf');
+  assert.equal(await preview.getAttribute('title'),'Full surgical instruments catalogue PDF');
+  assert.equal(await preview.getAttribute('src'),'/documents/surgical-essence-full-surgical-instruments-2026.pdf#page=1&zoom=page-width&navpanes=0');
+  const pdfBox=await preview.boundingBox(),detailsBox=await page.locator('.catalogue-details').boundingBox();
+  if(width>900)assert.ok(pdfBox.x+pdfBox.width<=detailsBox.x,'PDF appears left of details');
+  else assert.ok(pdfBox.y+pdfBox.height<=detailsBox.y,'Details stack below PDF');
   report.responsive.push({width,status:'passed'});
   if([375,1440].includes(width)){
    const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
    report.accessibility.push({width,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
    assert.equal(axe.violations.length,0,JSON.stringify(report.accessibility));
+   // Native PDF rendering completes after the HTML load event.
+   await page.locator('.full-catalogue-layout').evaluate(el=>el.scrollIntoView({block:'start'}));
+   await page.waitForTimeout(3000);
+   await page.screenshot({path:out+`/catalog-preview-${width}.png`});
    await page.screenshot({path:out+`/catalog-${width}.png`,fullPage:true});
+   await page.locator('.full-catalogue-layout').screenshot({path:out+`/catalog-layout-${width}.png`});
    await page.goto(base+'/contact');await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Contact overflow at '+width);
    for(const number of ['923094751176','923036029756']){

@@ -1,0 +1,3 @@
+<% if(business.socialProfiles?.length){ %><div class="footer-social" role="group" aria-label="Surgical Essence social media">
+ <% for(const profile of business.socialProfiles){ %><a class="social-profile" href="<%= profile.url %>" target="_blank" rel="noopener noreferrer" aria-label="Surgical Essence on <%= profile.name %> (opens in a new tab)"><%- include('social-icon',{icon:profile.icon}) %></a><% } %>
+</div><% } %>

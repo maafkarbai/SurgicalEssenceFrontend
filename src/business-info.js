@@ -6,6 +6,11 @@ export const businessInfo=Object.freeze({
  name:'Surgical Essence',
  legal:Object.freeze({owner:'Ahmed Bilal',form:'Sole proprietorship',registrationCity:'Sialkot',registrationCountry:'Pakistan'}),
  email:'info@surgicalessence.com',
+ // Social profiles confirmed by the user on 11 December 2026.
+ socialProfiles:Object.freeze([
+  Object.freeze({name:'LinkedIn',icon:'linkedin',url:'https://www.linkedin.com/company/surgicalessence'}),
+  Object.freeze({name:'Instagram',icon:'instagram',url:'https://www.instagram.com/surgical_essence__/'})
+ ]),
  phone:'+92 303 602 9756',
  phoneHref:'+923036029756',
  // Both numbers confirmed for calls and WhatsApp by the user on 11 December 2026.
