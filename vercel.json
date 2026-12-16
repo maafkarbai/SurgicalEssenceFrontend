@@ -19,5 +19,6 @@
   ],
   "bunVersion": "1.4.x",
   "installCommand": "bun install --frozen-lockfile",
-  "buildCommand": "bun run build"
+  "buildCommand": "bun run build",
+  "outputDirectory": "public"
 }
