@@ -19,7 +19,7 @@
     "build": "bun run build:css"
   },
   "engines": {
-    "bun": ">=1.4.5 <2"
+    "bun": ">=1.4.4 <2"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.2",

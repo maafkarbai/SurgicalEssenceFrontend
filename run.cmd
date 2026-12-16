@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 where bun >nul 2>&1
 if errorlevel 1 (
-  echo Bun 1.4.5 or later is required. Install Bun, then try again.
+  echo Bun 1.4.4 or later is required. Install Bun, then try again.
   pause
   exit /b 1
 )

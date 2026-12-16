@@ -16,7 +16,7 @@ for(let i=0;i<args.length;i++){
  else throw new Error('Usage: run.cmd [--port 3002] [--check]');
 }
 const [major,minor,patch]=(process.versions.bun||'0.0.0').split('.').map(Number);
-if(major!==1||minor<4||(minor===4&&patch<5))throw new Error('This project requires Bun 1.4.5 or later in the 1.x series.');
+if(major!==1||minor<4||(minor===4&&patch<4))throw new Error('This project requires Bun 1.4.4 or later in the 1.x series.');
 if(existsSync(join(root,'.env')))process.loadEnvFile(join(root,'.env'));
 const environment={...process.env,NODE_ENV:'development',VERCEL:'',TRUST_PROXY_HOPS:'0',DATA_DIR:join(root,'data'),SMTP_HOST:''};
 delete environment.VERCEL_URL;delete environment.VERCEL_PROJECT_PRODUCTION_URL;

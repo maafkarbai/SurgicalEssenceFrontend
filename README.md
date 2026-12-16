@@ -88,7 +88,7 @@ Use `run.cmd --port 3002` to choose a port or `run.cmd --check` to validate star
 
 ## Run locally
 
-Requires **Bun 1.4.5 or later in the 1.x series** (tested with 1.4.5). `bun.lock` is the authoritative dependency lockfile.
+Requires **Bun 1.4.4 or later in the 1.x series** (tested with 1.4.4 and 1.4.5; the preferred local toolchain is pinned to 1.4.5). `bun.lock` is the authoritative dependency lockfile.
 
 ```powershell
 bun install --frozen-lockfile

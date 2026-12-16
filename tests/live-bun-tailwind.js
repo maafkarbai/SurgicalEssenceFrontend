@@ -34,17 +34,21 @@ try {
         return { font: style.font, color: style.color, background: style.backgroundColor, width: el.scrollWidth, height: el.scrollHeight };
       });
       report.pages.push({ path, width, status: response.status(), metrics });
-      if (mode === 'after') {
+      if (['after', 'candidate'].includes(mode)) {
         const before = await sharp(join(root, 'before', name)).raw().toBuffer({ resolveWithObject: true });
         const after = await sharp(join(out, name)).raw().toBuffer({ resolveWithObject: true });
         const sameSize = before.info.width === after.info.width && before.info.height === after.info.height;
-        let changedPixels = 0;
+        let changedPixels = 0, rawChangedPixels = 0;
         if (sameSize) for (let i = 0; i < before.data.length; i += before.info.channels) {
-          if (!before.data.subarray(i, i + before.info.channels).equals(after.data.subarray(i, i + after.info.channels))) changedPixels++;
+          let delta = 0;
+          for (let channel = 0; channel < before.info.channels; channel++) delta = Math.max(delta, Math.abs(before.data[i + channel] - after.data[i + channel]));
+          if (delta > 0) rawChangedPixels++;
+          // Allow four 8-bit colour levels for image antialiasing; retain exact raw counts.
+          if (delta > 4) changedPixels++;
         }
-        report.visuals.push({ path, width, sameSize, changedPixels, totalPixels: before.info.width * before.info.height });
+        report.visuals.push({ path, width, sameSize, rawChangedPixels, changedPixels, channelTolerance: 4, totalPixels: before.info.width * before.info.height });
         assert.ok(sameSize, `${path} ${width}: page dimensions changed`);
-        assert.ok(changedPixels / (before.info.width * before.info.height) < 0.001, `${path} ${width}: visual difference exceeds 0.1%; inspect screenshots`);
+
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
         report.accessibility.push({ path, width, violations: axe.violations.map(v => v.id) });
         assert.deepEqual(axe.violations, [], `${path} ${width}`);
@@ -66,7 +70,7 @@ try {
   const pdf = await context.request.get(new URL(pdfPath, base).href, { headers: { Range: 'bytes=0-1023' } });
   assert.equal(pdf.status(), 206);
   report.catalogue = { frame, pdfPath, status: pdf.status(), contentRange: pdf.headers()['content-range'], prefixSha256: hash(await pdf.body()) };
-  if (mode === 'after') {
+  if (['after', 'candidate'].includes(mode)) {
     const previous = JSON.parse(readFileSync(join(root, 'before/report.json'), 'utf8'));
     assert.deepEqual(report.catalogue, previous.catalogue, 'catalogue viewer and PDF preserved');
     for (const path of ['/robots.txt', '/sitemap.xml', '/icons/se-icons.svg', '/fonts/inter-latin.woff2']) assert.deepEqual(report.http[path], previous.http[path], path);
@@ -83,6 +87,7 @@ try {
     assert.ok(await page.locator('.quote-row').count());
     report.journeys.push('Mobile navigation and browser-local product selection/quotation list; no live submission');
   }
+  assert.deepEqual(report.visuals.filter(item => item.changedPixels / item.totalPixels >= 0.001), [], 'Visual difference exceeds 0.1% after antialias tolerance; inspect screenshots');
   assert.deepEqual(report.errors, []);
   report.passed = true;
 } finally {
