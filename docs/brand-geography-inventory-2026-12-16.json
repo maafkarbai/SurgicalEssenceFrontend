@@ -1,0 +1,1735 @@
+{
+  "pattern": "sialkot|pakistan(?:i)?|punjab|south\\s+asia|made\\s+in|manufactured\\s+in|based\\s+in|country.of.origin",
+  "scope": "Workspace text, including historical tmp/output. Excludes dependencies, Git internals, environment secrets, private operational data, generated test logs and binary PDFs. PDF and dynamic-template findings are in the audit report.",
+  "references": [
+    {
+      "file": "src/business-info.js",
+      "line": 7,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Canonical owner-confirmed registration and sourced address"
+    },
+    {
+      "file": "src/business-info.js",
+      "line": 21,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Canonical owner-confirmed registration and sourced address"
+    },
+    {
+      "file": "views/product-information.ejs",
+      "line": 6,
+      "terms": [
+        "Pakistan",
+        "Pakistan"
+      ],
+      "purpose": "Regulatory transparency: local authority guidance"
+    },
+    {
+      "file": "views/privacy.ejs",
+      "line": 12,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Privacy processing-location disclosure"
+    },
+    {
+      "file": "tests/sales-store.test.js",
+      "line": 17,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/sales-store.test.js",
+      "line": 23,
+      "terms": [
+        "pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/sales-store.test.js",
+      "line": 27,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/sales-store.test.js",
+      "line": 44,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/sales-router.test.js",
+      "line": 12,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/sales-router.test.js",
+      "line": 18,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/sales-router.test.js",
+      "line": 23,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/sales-router.test.js",
+      "line": 24,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/legal-pages.test.js",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/legal-pages.test.js",
+      "line": 16,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/legal-pages.test.js",
+      "line": 36,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/legal-pages.test.js",
+      "line": 46,
+      "terms": [
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/business-info.test.js",
+      "line": 26,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/business-info.test.js",
+      "line": 32,
+      "terms": [
+        "Sialkot",
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/business-info.test.js",
+      "line": 38,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/business-info.test.js",
+      "line": 39,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/business-info.test.js",
+      "line": 40,
+      "terms": [
+        "Sialkot",
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/business-info.test.js",
+      "line": 59,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/business-info.test.js",
+      "line": 61,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": "tests/business-info.test.js",
+      "line": 64,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Synthetic fixtures, escaping checks and disclosure/neutrality regression tests"
+    },
+    {
+      "file": ".repo-legal-release/docs/production-release-2026-12-02.md",
+      "line": 5,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/docs/design-and-plan.md",
+      "line": 14,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/docs/design-and-plan.md",
+      "line": 25,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/docs/content-verification.md",
+      "line": 4,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/views/about.ejs",
+      "line": 1,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Sialkot",
+        "Pakistan",
+        "Sialkot",
+        "Punjab",
+        "Pakistan",
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/views/rfq.ejs",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/views/product-information.ejs",
+      "line": 6,
+      "terms": [
+        "Pakistan",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/views/privacy.ejs",
+      "line": 6,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": "output/marketing/2026-12-10-catalogue-sample-02/working/build_revision.py",
+      "line": 132,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Existing catalogue, marketing or source-review artifact; not application templates"
+    },
+    {
+      "file": ".repo-legal-release/tests/legal-release.test.js",
+      "line": 12,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/views/product-information.ejs",
+      "line": 6,
+      "terms": [
+        "Pakistan",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/views/layout.ejs",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/views/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/views/layout.ejs",
+      "line": 28,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/views/privacy.ejs",
+      "line": 4,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/views/privacy.ejs",
+      "line": 12,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/views/home.ejs",
+      "line": 2,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/views/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": "tmp/business-info-baseline/rfq.ejs",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/business-info-baseline/layout.ejs",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/business-info-baseline/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/business-info-baseline/layout.ejs",
+      "line": 28,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/views/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": "tmp/business-info-baseline/home.ejs",
+      "line": 3,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/business-info-baseline/about.ejs",
+      "line": 1,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Sialkot",
+        "Pakistan",
+        "Sialkot",
+        "Punjab",
+        "Pakistan",
+        "Sialkot"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/views/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/src/business-info.js",
+      "line": 7,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/src/business-info.js",
+      "line": 11,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/src/app.js",
+      "line": 16,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-legal-release/src/app.js",
+      "line": 20,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": "tmp/consolidation-baseline/views/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/views/about.ejs",
+      "line": 1,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/views/about.ejs",
+      "line": 1,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/views/about.ejs",
+      "line": 1,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": "output/marketing/2026-12-10-full-surgical-catalogue/working/build_full_catalogue.py",
+      "line": 114,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Existing catalogue, marketing or source-review artifact; not application templates"
+    },
+    {
+      "file": "docs/production-release-2026-12-02.md",
+      "line": 17,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/legal-readiness.md",
+      "line": 15,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/legal-readiness.md",
+      "line": 18,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/legal-readiness.md",
+      "line": 19,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/legal-readiness.md",
+      "line": 34,
+      "terms": [
+        "Pakistan",
+        "Pakistan"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/design-and-plan.md",
+      "line": 14,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/design-and-plan.md",
+      "line": 25,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/content-verification.md",
+      "line": 5,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/content-verification.md",
+      "line": 16,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/business-improvements/TEST_RESULTS.md",
+      "line": 124,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/business-improvements/TEST_RESULTS.md",
+      "line": 130,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/business-improvements/IMPLEMENTATION_STATUS.md",
+      "line": 18,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/business-improvements/DECISIONS.md",
+      "line": 82,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": "docs/business-improvements/BUSINESS_REQUIREMENTS.md",
+      "line": 13,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical provenance, legal evidence, production record or internal guidance"
+    },
+    {
+      "file": ".repo-db-diagnostics/docs/design-and-plan.md",
+      "line": 14,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/docs/design-and-plan.md",
+      "line": 25,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/docs/content-verification.md",
+      "line": 10,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/sales-store.test.js",
+      "line": 15,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/sales-store.test.js",
+      "line": 21,
+      "terms": [
+        "pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/sales-store.test.js",
+      "line": 24,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/sales-store.test.js",
+      "line": 41,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/sales-router.test.js",
+      "line": 12,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/sales-router.test.js",
+      "line": 18,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/sales-router.test.js",
+      "line": 22,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/sales-router.test.js",
+      "line": 23,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/business-info.test.js",
+      "line": 10,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/business-info.test.js",
+      "line": 27,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/business-info.test.js",
+      "line": 28,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/sales-router.test.js",
+      "line": 12,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/sales-router.test.js",
+      "line": 18,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/sales-router.test.js",
+      "line": 22,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/sales-router.test.js",
+      "line": 23,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/sales-store.test.js",
+      "line": 15,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/sales-store.test.js",
+      "line": 21,
+      "terms": [
+        "pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/sales-store.test.js",
+      "line": 24,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/tests/sales-store.test.js",
+      "line": 41,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/business-info.test.js",
+      "line": 10,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/business-info.test.js",
+      "line": 27,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/tests/business-info.test.js",
+      "line": 28,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/business-info.test.js",
+      "line": 11,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/business-info.test.js",
+      "line": 28,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/business-info.test.js",
+      "line": 29,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/legal-pages.test.js",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/legal-pages.test.js",
+      "line": 16,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/legal-pages.test.js",
+      "line": 36,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/legal-pages.test.js",
+      "line": 46,
+      "terms": [
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-db-diagnostics/src/business-info.js",
+      "line": 9,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/sales-store.test.js",
+      "line": 17,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/sales-store.test.js",
+      "line": 23,
+      "terms": [
+        "pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/sales-store.test.js",
+      "line": 27,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/sales-store.test.js",
+      "line": 44,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/sales-router.test.js",
+      "line": 12,
+      "terms": [
+        "Pakistan",
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/sales-router.test.js",
+      "line": 18,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/sales-router.test.js",
+      "line": 23,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/tests/sales-router.test.js",
+      "line": 24,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/docs/content-verification.md",
+      "line": 10,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/src/business-info.js",
+      "line": 9,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/src/business-info.js",
+      "line": 7,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/src/business-info.js",
+      "line": 16,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/docs/design-and-plan.md",
+      "line": 14,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-publish/docs/design-and-plan.md",
+      "line": 25,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": "tmp/icon-sync-baseline/views/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/icon-sync-baseline/views/about.ejs",
+      "line": 1,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/business-improvements/TEST_RESULTS.md",
+      "line": 107,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/business-improvements/TEST_RESULTS.md",
+      "line": 113,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/business-improvements/IMPLEMENTATION_STATUS.md",
+      "line": 11,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/business-improvements/DECISIONS.md",
+      "line": 82,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/business-improvements/BUSINESS_REQUIREMENTS.md",
+      "line": 13,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/legal-readiness.md",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/legal-readiness.md",
+      "line": 16,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/legal-readiness.md",
+      "line": 17,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/legal-readiness.md",
+      "line": 32,
+      "terms": [
+        "Pakistan",
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/design-and-plan.md",
+      "line": 14,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/design-and-plan.md",
+      "line": 25,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/content-verification.md",
+      "line": 5,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/content-verification.md",
+      "line": 16,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": ".repo-full-release/docs/production-release-2026-12-02.md",
+      "line": 17,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical release/diagnostic checkout; not application source"
+    },
+    {
+      "file": "tmp/light-theme-baseline/views/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-release-red.txt",
+      "line": 47,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-release-red.txt",
+      "line": 60,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-release-red.txt",
+      "line": 63,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-release-red.txt",
+      "line": 84,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-release-red.txt",
+      "line": 97,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-release-red.txt",
+      "line": 100,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 47,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 60,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 80,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 93,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 96,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 129,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 142,
+      "terms": [
+        "Based in",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 145,
+      "terms": [
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 166,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 179,
+      "terms": [
+        "Based in",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-red.txt",
+      "line": 182,
+      "terms": [
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/product-web.html",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/product-web.html",
+      "line": 32,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/product-web.html",
+      "line": 35,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 30,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 43,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 44,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 51,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 54,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 75,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 88,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 89,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 96,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-hub-release-red.txt",
+      "line": 99,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-pages-baseline/layout.ejs",
+      "line": 25,
+      "terms": [
+        "Based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-owner-red.txt",
+      "line": 25,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-owner-red.txt",
+      "line": 38,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-owner-red.txt",
+      "line": 45,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-owner-red.txt",
+      "line": 66,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-owner-red.txt",
+      "line": 79,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-owner-red.txt",
+      "line": 86,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/legal-owner-red.txt",
+      "line": 89,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/worksheet/worksheet.py",
+      "line": 414,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/worksheet/worksheet.py",
+      "line": 417,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/worksheet/worksheet.py",
+      "line": 420,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/worksheet/worksheet.py",
+      "line": 423,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/worksheet/worksheet.py",
+      "line": 481,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/worksheet/worksheet.py",
+      "line": 484,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/worksheet/worksheet.py",
+      "line": 487,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/worksheet/worksheet.py",
+      "line": 490,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/surgical.txt",
+      "line": 13,
+      "terms": [
+        "Punjab"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/surgical.txt",
+      "line": 14,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/website.html",
+      "line": 13,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/website.html",
+      "line": 68,
+      "terms": [
+        "Based in",
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/website.html",
+      "line": 71,
+      "terms": [
+        "Sialkot",
+        "Punjab",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/verify-legal-hosted.mjs",
+      "line": 14,
+      "terms": [
+        "Sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/ocr/beauty-040.json",
+      "line": 1,
+      "terms": [
+        "sialkot",
+        "Pakistan",
+        "sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/source-review-baseline/tests/business-info.test.js",
+      "line": 10,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/source-review-baseline/tests/business-info.test.js",
+      "line": 26,
+      "terms": [
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/source-review-baseline/tests/business-info.test.js",
+      "line": 27,
+      "terms": [
+        "Sialkot"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/styles/named_styles.py",
+      "line": 261,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/xlsx-tools/openpyxl/utils/cell.py",
+      "line": 117,
+      "terms": [
+        "based in"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/ocr/dental-193.json",
+      "line": 1,
+      "terms": [
+        "sialkot",
+        "Pakistan",
+        "sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/ocr/Ophthalmic-052.json",
+      "line": 1,
+      "terms": [
+        "sialkot",
+        "Pakistan",
+        "sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    },
+    {
+      "file": "tmp/catalog-extraction/ocr/singleuse-034.json",
+      "line": 1,
+      "terms": [
+        "sialkot",
+        "Pakistan",
+        "sialkot",
+        "Pakistan"
+      ],
+      "purpose": "Historical baseline or preserved checkout; not application source"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ const browser=await chromium.launch({headless:true,channel:process.env.BROWSER_C
 const context=await browser.newContext();
 const page=await context.newPage();
 const base='http://127.0.0.1:3101',errors=[],issues=[],report={widths:[320,375,768,1024,1440],responsiveChecks:0,accessibility:[],journeys:[],brokenLinks:[],consoleErrors:errors};
-const routes=['/','/products','/products/003-004-00','/oem-private-label','/quality','/about','/request-quote','/quote-list','/privacy'];
+const routes=['/','/products','/products/003-004-00','/oem-private-label','/quality','/about','/contact','/request-quote','/quote-list','/privacy'];
 mkdirSync('test-results',{recursive:true});
 page.on('pageerror',e=>errors.push(e.message));
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -30,7 +30,18 @@ try {
     report.accessibility.push({width,path,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
     if(axe.violations.length)issues.push(`Accessibility: ${width} ${path}: ${axe.violations.map(v=>v.id).join(', ')}`);
    }
-   if([375,1440].includes(width)&&['/','/products','/request-quote','/products/003-004-00'].includes(path)){
+   if(path==='/contact'){
+    const details=page.locator('#company-information'),summary=details.locator('summary');
+    await summary.focus();await page.keyboard.press('Enter');assert.ok(await details.evaluate(node=>node.open));
+    assert.ok(await details.getByText('Industrial Estate',{exact:true}).isVisible());
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Expanded company details fit '+width);
+    if([375,1440].includes(width)){
+     const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+     assert.deepEqual(axe.violations,[],'Expanded company information accessibility');
+    }
+    await page.keyboard.press('Space');assert.equal(await details.evaluate(node=>node.open),false);
+   }
+   if([375,1440].includes(width)&&['/','/about','/contact','/products','/request-quote','/products/003-004-00'].includes(path)){
     await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,20));}scrollTo(0,0);});
     await page.screenshot({path:`test-results/${path==='/'?'home':path.replaceAll('/','-').slice(1)}-${width}.png`,fullPage:true});
    }

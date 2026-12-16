@@ -1,0 +1,11 @@
+<details class="company-information" id="company-information">
+ <summary>Company Information<span aria-hidden="true">+</span></summary>
+ <div itemscope itemtype="https://schema.org/Organization">
+  <p itemprop="name"><strong><%= business.name %></strong></p>
+  <% if(business.legal){ %><p>Operated by <%= business.legal.owner %> as a <%= business.legal.form.toLowerCase() %>, registered in <%= business.legal.registrationCity %>, <%= business.legal.registrationCountry %>.</p><% } %>
+  <p>Business contact address:</p>
+  <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress"><%= business.address.street %></span>, <span itemprop="addressLocality"><%= business.address.city %></span><br> <span itemprop="addressRegion"><%= business.address.region %></span>, <span itemprop="addressCountry"><%= business.address.country %></span> <span itemprop="postalCode"><%= business.address.postalCode %></span></address>
+  <p><a itemprop="email" href="mailto:<%= business.email %>"><%= business.email %></a></p>
+  <p><a href="/legal">Legal business information and policies</a></p>
+ </div>
+</details>

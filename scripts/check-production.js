@@ -18,7 +18,7 @@ try{
  for(const filename of templates)ejs.compile(readFileSync(join(root,'views',filename),'utf8'),{filename:join(root,'views',filename)});
  server=await new Promise(resolve=>{const listener=app.listen(0,'127.0.0.1',()=>resolve(listener));});
  const origin='http://127.0.0.1:'+server.address().port,headers={'X-Forwarded-Proto':'https'};
- const paths=['/','/products','/products/003-004-00','/oem-private-label','/quality','/about','/request-quote','/request-quote/requirements','/privacy','/admin/login','/legal','/terms','/quotation-terms','/product-information','/cookies'];
+ const paths=['/','/products','/products/003-004-00','/oem-private-label','/quality','/about','/contact','/catalog','/distributor','/request-quote','/request-quote/requirements','/privacy','/admin/login','/legal','/terms','/quotation-terms','/product-information','/cookies'];
  for(const path of paths){
   const response=await fetch(origin+path,{headers,redirect:'manual'});assert.equal(response.status,200,path);assert.ok(response.headers.get('strict-transport-security'),path);const body=await response.text();assert.match(body,/<h1[ >]/,path);
  }
