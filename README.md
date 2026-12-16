@@ -1,6 +1,6 @@
 # Surgical Essence
 
-**Local tooling upgrade, 16 December 2026:** Bun 1.4.5 and Tailwind CSS 4.3.5 are configured while preserving the current appearance. There is no Swiss redesign requirement. See [frontend tooling](docs/frontend-tooling.md) for current commands and verification. These local changes have not been deployed.
+**Bun/Tailwind production release, 16 December 2026:** the Bun runtime and Tailwind CSS build are live, preserving the existing appearance. Desktop/mobile, accessibility, catalogue delivery and runtime checks passed. See [production verification](docs/bun-tailwind-production-2026-12-16.md).
 
 Frontend development: see [design system](DESIGN.md) and [tooling setup and commands](docs/frontend-tooling.md) for shared tokens, Playwright/axe checks, Lighthouse and Storybook.
 

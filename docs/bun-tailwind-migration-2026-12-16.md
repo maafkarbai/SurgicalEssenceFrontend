@@ -1,5 +1,7 @@
 # Bun and Tailwind migration — 16 December 2026
 
+**Production follow-up:** deployed and verified on 16 December 2026; see [production verification](bun-tailwind-production-2026-12-16.md). The notes below record the initial local migration.
+
 Implemented locally in the existing Express/EJS application. The current visual identity is preserved; no Swiss redesign is required. No production deployment, existing database migration, catalogue publication or external email was performed.
 
 ## Changes

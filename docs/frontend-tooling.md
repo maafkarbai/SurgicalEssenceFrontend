@@ -24,7 +24,7 @@ Preflight is omitted, utilities use the `tw:` prefix, and explicit sources cover
 bun run build:css
 ```
 
-Generated CSS is retained for static previews. Vercel's local configuration installs from `bun.lock`, compiles CSS and selects `bunVersion: "1.4.x"`. Styling sources are included in deployment input. No production deployment was performed or verified.
+Generated CSS is retained for static previews. Vercel's local configuration installs from `bun.lock`, compiles CSS and selects `bunVersion: "1.4.x"`. Styling sources are included in deployment input. The release is now live; see [production verification](bun-tailwind-production-2026-12-16.md).
 
 References: [Tailwind CLI](https://tailwindcss.com/docs/installation/tailwind-cli), [omitting Preflight](https://tailwindcss.com/docs/preflight), [Bun compatibility](https://bun.sh/docs/runtime/nodejs-compat), [Vercel Bun](https://vercel.com/docs/functions/runtimes/bun).
 
