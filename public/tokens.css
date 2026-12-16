@@ -1,0 +1,36 @@
+/* Shared application values. Spacing unit: 4px; new type scale: 1.25. */
+:root {
+  color-scheme:light;
+  --blue:#0068b7;
+  --blue-dark:#005494;
+  --ink:#171d24;
+  --steel:#65717d;
+  --paper:#f5f7f9;
+  --white:#fff;
+  --line:#dce1e5;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-12:48px;
+  --space-16:64px;
+  --space-24:96px;
+  --radius:2px;
+  --max-width:1240px;
+  --font-sans:Inter,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,monospace;
+  --space-unit:4px;
+  --type-ratio:1.25;
+  --text-base:1rem;
+  --text-sm:calc(var(--text-base) / var(--type-ratio));
+  --text-lg:calc(var(--text-base) * var(--type-ratio));
+  --text-xl:calc(var(--text-lg) * var(--type-ratio));
+  --text-2xl:calc(var(--text-xl) * var(--type-ratio));
+  --text-3xl:calc(var(--text-2xl) * var(--type-ratio));
+  --text-4xl:calc(var(--text-3xl) * var(--type-ratio));
+  --leading-heading:1.18;
+  --leading-body:1.65;
+  --measure:65ch;
+}

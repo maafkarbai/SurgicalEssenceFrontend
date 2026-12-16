@@ -1,6 +1,23 @@
 {
- "$schema":"https://openapi.vercel.sh/vercel.json",
- "framework":null,
- "functions":{"api/index.js":{"includeFiles":"{views/**,src/templates/**,src/cms/schema.sql,certs/**}","excludeFiles":"public/documents/**","maxDuration":30}},
- "routes":[{"handle":"filesystem"},{"src":"/(.*)","dest":"/api/index.js"}]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{views/**,src/templates/**,src/cms/schema.sql,certs/**}",
+      "excludeFiles": "public/documents/**",
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.js"
+    }
+  ],
+  "bunVersion": "1.4.x",
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run build"
 }

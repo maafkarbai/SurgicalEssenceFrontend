@@ -9,7 +9,7 @@ import {hashPassword} from '../src/cms/auth.js';
 const [command,email]=process.argv.slice(2),cloud=process.argv.includes('--postgres');
 const dataDir=resolve(process.env.DATA_DIR||'data');
 const commands=['backup','migrate','create-admin','reset-admin'];
-if(!commands.includes(command))throw new Error('Usage: node --env-file-if-exists=.env scripts/cms.js backup | migrate | create-admin EMAIL | reset-admin EMAIL [--postgres] [--password-file PRIVATE_FILE]');
+if(!commands.includes(command))throw new Error('Usage: bun scripts/cms.js backup | migrate | create-admin EMAIL | reset-admin EMAIL [--postgres] [--password-file PRIVATE_FILE]');
 async function password(){
  const flag=process.argv.indexOf('--password-file');
  if(flag!==-1)return readFileSync(resolve(process.argv[flag+1]),'utf8').replace(/\r?\n$/,'');

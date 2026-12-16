@@ -1,0 +1,3 @@
+[test]
+# Keep archived checkouts and generated output out of test discovery.
+root = "tests"

@@ -1,0 +1,16 @@
+/* Prefix utilities to avoid collisions with existing .container and .hidden.
+   Preflight is intentionally omitted to preserve the approved appearance. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(tw);
+
+@source "../../views";
+@source "../../public/*.js";
+@source "../../stories";
+
+/* Use the existing brand values, without changing the legacy tokens. */
+@theme inline {
+  --color-brand: var(--blue);
+  --color-brand-dark: var(--blue-dark, #005494);
+  --color-ink: var(--ink, #171d24);
+}

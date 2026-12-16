@@ -4,16 +4,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check:production": "node scripts/check-production.js",
-    "icons:build": "node scripts/build-icons.js",
-    "start": "node --env-file-if-exists=.env server.js",
-    "dev": "node --watch --env-file-if-exists=.env server.js",
-    "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/browser.js",
-    "check": "node --check server.js && node --check src/app.js && node --check public/app.js"
+    "check:production": "bun scripts/check-production.js",
+    "icons:build": "bun scripts/build-icons.js",
+    "start": "bun server.js",
+    "dev": "bun run build:css && bun scripts/dev.js",
+    "test": "bun test ./tests",
+    "test:browser": "bun tests/browser.js",
+    "check": "bun scripts/check-syntax.js",
+    "test:a11y": "bun tests/browser.js",
+    "audit:lighthouse": "bun scripts/audit-lighthouse.js",
+    "storybook": "bun run build:css && bunx --bun storybook dev --host 127.0.0.1 -p 6006 --no-open --disable-telemetry",
+    "build:storybook": "bun run build:css && bunx --bun storybook build --disable-telemetry",
+    "build:css": "bunx --bun @tailwindcss/cli -i assets/styles/public.css -o public/styles.css --minify && bunx --bun @tailwindcss/cli -i assets/styles/admin.css -o public/admin.css --minify",
+    "build": "bun run build:css"
   },
   "engines": {
-    "node": ">=22.14.0 <25"
+    "bun": ">=1.4.5 <2"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.2",
@@ -28,19 +34,28 @@
     "nodemailer": "^10.3.1",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
+    "saxes": "6.0.0",
     "sharp": "^0.35.5",
     "yauzl": "^3.4.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
+    "@storybook/addon-a11y": "10.6.10",
+    "@storybook/html-vite": "10.6.10",
+    "@tailwindcss/cli": "4.3.5",
+    "lighthouse": "12.6.1",
     "pg-mem": "^3.0.14",
     "playwright": "^1.55.0",
-    "supertest": "^7.1.4"
+    "storybook": "10.6.10",
+    "supertest": "^7.1.4",
+    "tailwindcss": "4.3.5",
+    "vite": "6.4.6"
   },
   "overrides": {
     "@vercel/cli-config": {
       "zod": "^4.6.7"
     }
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

@@ -1,6 +1,26 @@
 # Surgical Essence
 
+**Local tooling upgrade, 16 December 2026:** Bun 1.4.5 and Tailwind CSS 4.3.5 are configured while preserving the current appearance. There is no Swiss redesign requirement. See [frontend tooling](docs/frontend-tooling.md) for current commands and verification. These local changes have not been deployed.
+
+Frontend development: see [design system](DESIGN.md) and [tooling setup and commands](docs/frontend-tooling.md) for shared tokens, Playwright/axe checks, Lighthouse and Storybook.
+
 **Brand-neutrality release, 16 December 2026:** neutral commercial messaging and accessible company details are live. Desktop/mobile, metadata, indexing and catalogue checks passed; the existing Google viewer accessibility issue is recorded separately. See [production verification](docs/brand-neutrality-production-2026-12-16.md).
+
+**Google PDF viewer, 11 December 2026:** the user-supplied Google Drive catalogue preview is live, with the latest footer synchronized and the optimized direct PDF retained. See [release verification](docs/google-drive-viewer-release-2026-12-11.md).
+
+**PDF optimization, 11 December 2026:** the catalogue is now 7.21% smaller with lossless Fast Web View packaging. Exact hosted bytes, text, links and range delivery verified. See [release verification](docs/pdf-optimization-release-2026-12-11.md).
+
+**Catalogue and footer update, 11 December 2026:** approved PDF-left catalogue layout, right-column breadcrumb/details and blue LinkedIn/Instagram footer links are live. See [release verification](docs/catalogue-footer-release-2026-12-11.md).
+
+**Contact update, 11 December 2026:** both call and WhatsApp contacts are live on the website and in the searchable catalogue. See [revision and verification](docs/contact-numbers-2026-12-11.md).
+
+**Catalogue publication, 10 December 2026:** the full searchable 607-page surgical catalogue is live on [the catalogue page](https://surgicalessence.com/catalog), preserving 3,407 original references. The direct PDF, sitemap, public crawl access and exact hosted bytes are verified; Google indexing is not yet confirmed. See [publication and verification](docs/catalogue-publication-2026-12-10.md).
+
+**Local stack improvements, 4 December 2026:** added host-aware response compression and Pino runtime logging; retained the existing shared PostgreSQL pool and added idle-connection error handling. See [stack configuration and verification](docs/stack-efficiency.md). No production deployment is included.
+
+**Local improvement, 3 December 2026:** BI-P3-001b adds native XLSX requirements template/upload to the existing CSV preview, confirmation and RFQ flow. Plain single-sheet workbooks only, bounded parsing, no raw-file retention. Verified locally; no production deployment. See the [buyer guide](docs/buyer-requirements.md), [tracker](docs/business-improvements/IMPLEMENTATION_STATUS.md) and [test results](docs/business-improvements/TEST_RESULTS.md).
+
+**Full production release, 3 December 2026:** the consolidated application is live at [surgicalessence.com](https://surgicalessence.com), including buyer accounts/history, CSV enquiries, sales/CMS code, expanded public/legal pages and dynamic SEO. Existing business records are preserved and all31 application tables have RLS. See [full release verification](docs/production-release-2026-12-03.md). CMS administrator provisioning, image storage and outbound email remain configuration tasks; local/unreviewed catalogue data was not automatically published.
 
 **Production update, 2 December 2026:** legal/privacy/terms/product/storage pages, Ahmed Bilal's sole-proprietor identity and the contact phone are live at [surgicalessence.com/legal](https://surgicalessence.com/legal). Canonical/sitemap URLs now use the custom domain. This release uses the existing production backend; full local CMS/accounts/sales/CSV upgrades remain a separate feature release. The cloud database has now been restored and secured; see [repair verification](docs/cloud-database-repair-2026-12-02.md). See [release verification](docs/production-release-2026-12-02.md) and [remaining legal inputs](docs/legal-readiness.md). Published notices do not certify legal compliance.
 
@@ -12,7 +32,7 @@ The website and admin interface use a light-only theme, including under a device
 
 ## Custom website icons
 
-The approved [Surgical Essence Figma icon set](https://www.figma.com/design/ifwHZvsxlWSsmLhMyWYGND?node-id=2-115) is integrated into navigation, category links, quotations, documentation/downloads and contact actions. Original SVG sources are in `assets/icons/`; run `npm run icons:build` after editing them to regenerate the 6.7 kB public sprite and versioned EJS partials. Icons inherit the surrounding colour, stay hidden from assistive technology and retain text labels. See [icon integration and validation](docs/icon-sync.md).
+The approved [Surgical Essence Figma icon set](https://www.figma.com/design/ifwHZvsxlWSsmLhMyWYGND?node-id=2-115) is integrated into navigation, category links, quotations, documentation/downloads and contact actions. Original SVG sources are in `assets/icons/`; run `bun run icons:build` after editing them to regenerate the 6.7 kB public sprite and versioned EJS partials. Icons inherit the surrounding colour, stay hidden from assistive technology and retain text labels. See [icon integration and validation](docs/icon-sync.md).
 
 ## Consolidated project — 26 November 2026
 
@@ -24,7 +44,7 @@ The sitemap is generated at `/sitemap.xml` from the configured `SITE_URL`, publi
 
 Email updates require explicit saved preferences; this release does not activate a mailing campaign. Catalogue email assistance uses the existing durable enquiry workflow. `WHATSAPP_NUMBER` enables an optional contact link only when a real number is configured. Launch locally with `run.cmd`.
 
-A working, server-rendered B2B instrument catalogue and quotation site. Built from the supplied asset-only workspace using Express, EJS, browser JavaScript and SQLite. No frontend compilation step or external database service is required.
+A working, server-rendered B2B instrument catalogue and quotation site. Built with Bun, Express, EJS, browser JavaScript and Tailwind CSS. Local storage uses SQLite; the Vercel backend uses PostgreSQL. CSS is compiled with `bun run build`.
 
 ## Business improvement continuation
 
@@ -34,7 +54,7 @@ See [current status and next priorities](docs/business-improvements/IMPLEMENTATI
 
 The private catalogue dashboard is implemented at `/admin/`. See [CMS setup and operations](docs/cms-guide.md) for secure first-admin creation, migration, uploads, backups, password recovery and publishing. The CMS changes are prepared locally and require approval before production deployment.
 
-Run `node --env-file-if-exists=.env scripts/cms.js create-admin your-email@example.com` in a trusted terminal to choose your own password. There are no default credentials. For Vercel uploads, configure persistent Blob storage with both `BLOB_READ_WRITE_TOKEN` and the exact `BLOB_PUBLIC_HOST`.
+Run `bun scripts/cms.js create-admin your-email@example.com` in a trusted terminal to choose your own password. There are no default credentials. For Vercel uploads, configure persistent Blob storage with both `BLOB_READ_WRITE_TOKEN` and the exact `BLOB_PUBLIC_HOST`.
 
 ## Product source review
 
@@ -50,7 +70,7 @@ The CMS now includes **Products → Import Products** with CSV mapping, ZIP/libr
 
 ## Vercel deployment
 
-The repository now includes a Vercel Node API entry point (`api/index.js`) and routing configuration. The linked project is `surgicalessencefrontend` under `abdullafarooqs-projects`; use framework **Other**, Node **24.x**, install `npm ci`, and no build/output override. Static assets are served from `public/`, and EJS templates are explicitly bundled.
+The repository includes the existing Vercel API entry point (`api/index.js`) and routing configuration. The linked project is `surgicalessencefrontend` under `abdullafarooqs-projects`. Local configuration now selects Bun **1.4.x**, installs with `bun install --frozen-lockfile` and builds with `bun run build`; verify these settings on a preview before production deployment. Static assets are served from `public/`, and EJS templates are explicitly bundled.
 
 On Vercel, the backend uses the existing PostgreSQL connection in `DATABASE_URL` (or `DIRECT_URL` when the former is not a PostgreSQL URL). It creates the namespaced `se_rfqs`, `se_rate_limits` and `se_rfq_outbox` tables and their indexes; it does not alter the previous application tables. No local SQLite file is used in the cloud. `SITE_URL` is the public deployment origin, `TRUST_PROXY_HOPS=1` applies to the Vercel edge proxy, and an optional `CSRF_SECRET` can override the database-credential-derived server secret.
 
@@ -68,15 +88,16 @@ Use `run.cmd --port 3002` to choose a port or `run.cmd --check` to validate star
 
 ## Run locally
 
-Requires Node.js **22.14 or newer** (tested with 22.14.0) and npm. Node 22 currently prints an experimental warning for its built-in SQLite API.
+Requires **Bun 1.4.5 or later in the 1.x series** (tested with 1.4.5). `bun.lock` is the authoritative dependency lockfile.
 
 ```powershell
-npm ci
+bun install --frozen-lockfile
 Copy-Item .env.example .env
-npm start
+bun run build
+bun run start
 ```
 
-Open http://localhost:3000. `npm run dev` restarts the server on source edits. Requests are saved in `data/requests.sqlite`, outside the public directory. This directory and `.env` are ignored by Git. Do not put either under `public/`.
+Open http://localhost:3000. `bun run dev` watches both Tailwind stylesheets and restarts the server on source edits. Requests are saved in `data/requests.sqlite`, outside the public directory. This directory and `.env` are ignored by Git. Do not put either under `public/`.
 
 ## What is implemented
 
@@ -95,14 +116,14 @@ Open http://localhost:3000. `npm run dev` restarts the server on source edits. R
 Run on the trusted application host:
 
 ```powershell
-node --env-file-if-exists=.env scripts/requests.js list
-node --env-file-if-exists=.env scripts/requests.js show SE-XXXXXXXX
+bun scripts/requests.js list
+bun scripts/requests.js show SE-XXXXXXXX
 ```
 
 The list shows references, timestamps and notification status only. `show` prints personal enquiry data: use a private terminal. The data is not exposed through an HTTP admin endpoint. Delete a specific record only when intended:
 
 ```powershell
-node --env-file-if-exists=.env scripts/requests.js delete SE-XXXXXXXX --confirm
+bun scripts/requests.js delete SE-XXXXXXXX --confirm
 ```
 
 Deletion from the database does not remove email copies or backups. Set an approved business retention policy and coordinate deletion across those systems.
@@ -115,10 +136,10 @@ Without SMTP settings, submissions still persist, and must be reviewed with the 
 
 ## Deployment
 
-For deployment on a long-running Node host (the Vercel path is documented above):
+For deployment on a long-running Bun host (Vercel configuration is prepared locally with `bunVersion: "1.4.x"`):
 
-1. Use a maintained Node runtime supporting `node:sqlite`, a long-running application process and persistent local disk. This is not a PHP app and is not suitable for an ephemeral serverless filesystem. For cPanel, the host must support Node applications; otherwise choose a Node-capable host.
-2. Run `npm ci --omit=dev`; there is no build step. Use `server.js` as the entry point and set the host's `PORT`.
+1. Use Bun 1.4.5 or later, a long-running application process and persistent local disk. Local SQLite requires persistent storage; Vercel uses the existing PostgreSQL adapter. The host must support Bun applications.
+2. Run `bun install --frozen-lockfile` and `bun run build` during the build stage, then use `bun run start` with the host's `PORT`. Keep generated CSS in the release artifact; the runtime does not need the Tailwind compiler.
 3. Set `NODE_ENV=production`, `SITE_URL=https://surgicalessence.com`, and `DATA_DIR` to a persistent, private absolute directory. The application refuses a non-HTTPS production URL.
 4. Set `TRUST_PROXY_HOPS` to the exact number of trusted reverse proxies (0 by default). Restrict direct access to the app port when trusting a proxy. Do not blindly trust all forwarding headers.
 5. Use HTTPS, restart supervision, private filesystem permissions (owner-only on Linux; restricted Windows ACLs), disk encryption and an encrypted backup policy. SQLite is not itself encrypted. Use one application instance/notification worker; horizontal multi-instance delivery is not implemented.
@@ -131,12 +152,12 @@ For deployment on a long-running Node host (the Vercel path is documented above)
 ## Tests
 
 ```powershell
-npm test
-npm run check
-npm run test:browser
-node tests/buyer-csv-browser.js
-npm run check:production
-npm audit --omit=dev
+bun run test
+bun run check
+bun run test:browser
+bun tests/buyer-csv-browser.js
+bun run check:production
+bun audit --prod
 ```
 
 Browser tests use installed Microsoft Edge by default, create an isolated test server on port 3101, and store only synthetic submissions in a temporary database which is removed afterwards. For another installed Playwright-supported channel set `BROWSER_CHANNEL` (e.g. `chrome`). Screenshots and JSON results are in `test-results/`. See [docs/testing.md](docs/testing.md) for executed results and limitations.
@@ -145,7 +166,7 @@ Browser tests use installed Microsoft Edge by default, create an isolated test s
 
 - `src/catalogue.js`: initial seed only. Manage products/categories through `/admin/` after migration. Keep verified source-page links for catalogue-derived records.
 - `views/`: shared shell and page templates; `views/partials/`: shared product and CTA components.
-- `public/styles.css`: tokens, shared visual rules and responsive layouts.
+- `assets/styles/`: Tailwind entry points and existing component styles; `public/styles.css` and `public/admin.css` are generated. `public/tokens.css` retains shared design values.
 - `public/app.js`: navigation, browser-local quote list, form enhancement and feedback.
 - `src/rfq.js`, `src/store.js`, `src/notifications.js`: validation, durable records and internal email alerts.
 - `src/app.js`: routes, request security, SEO and rendering.

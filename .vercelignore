@@ -13,6 +13,9 @@ docs/superpowers
 Sample Creds.txt
 .env.*
 tests
-assets
+assets/icons
 
 .repo-full-release
+storybook-static
+.storybook
+stories

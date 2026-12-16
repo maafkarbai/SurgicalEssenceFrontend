@@ -11,5 +11,5 @@ try{
   console.log(JSON.stringify({reference:row.id,receivedAt:new Date(row.created_at).toISOString(),notificationStatus:row.notification_status,enquiry:JSON.parse(row.payload)},null,2));
  }else if(command==='delete'&&/^SE-(?:[A-F0-9]{8}|[A-F0-9]{24})$/.test(reference||'')&&confirmation==='--confirm'){
   console.log(`Deleted ${db.prepare('DELETE FROM rfqs WHERE id=?').run(reference).changes} enquiry record(s). Remove corresponding mail and backups according to the retention policy.`);
- }else throw new Error('Usage: node --env-file-if-exists=.env scripts/requests.js list | show SE-XXXXXXXX | delete SE-XXXXXXXX --confirm');
+ }else throw new Error('Usage: bun scripts/requests.js list | show SE-XXXXXXXX | delete SE-XXXXXXXX --confirm');
 }finally{db.close();}

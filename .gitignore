@@ -3,3 +3,5 @@ node_modules/
 data/
 test-results/
 *.sqlite*
+storybook-static/
+.vercel/

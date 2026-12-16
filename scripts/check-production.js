@@ -7,7 +7,7 @@ import ejs from 'ejs';
 import {createApp} from '../src/app.js';
 import {parseBuyerRequirementsCsv} from '../src/buyer-requirements.js';
 
-// Express/EJS has no compilation/build step. This command validates production
+// Tailwind CSS is compiled separately with bun run build. This command validates production
 // startup, all template syntax and real HTTP behavior without a cloud deployment.
 const root=fileURLToPath(new URL('../',import.meta.url)),dataDir=mkdtempSync(join(tmpdir(),'se-production-check-')),siteUrl='https://production-check.surgicalessence.test';
 Object.assign(process.env,{NODE_ENV:'production',VERCEL:'',SITE_URL:siteUrl,DATA_DIR:dataDir,TRUST_PROXY_HOPS:'1',SMTP_HOST:'',RFQ_NOTIFICATIONS_ENABLED:'false'});
@@ -28,7 +28,7 @@ try{
  const rows=parseBuyerRequirementsCsv(Buffer.from(csv)).rows;
  const use=await fetch(origin+'/request-quote/requirements/use',{method:'POST',headers:secured,body:new URLSearchParams({_csrf:csrf,bulkRequirements:JSON.stringify(rows),confirmRequirements:'yes'})});assert.equal(use.status,200);assert.match(await use.text(),/action="\/request-quote\/requirements\/submit"/);
  const saved=await fetch(origin+'/request-quote/requirements/submit',{method:'POST',headers:{...secured,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_csrf:csrf,bulkRequirements:rows,bulkConfirmed:'yes',name:'Synthetic Production Check',company:'Test Supply',email:'production-check@example.test',country:'Germany',buyerType:'Distributor',products:'',items:[]})});assert.equal(saved.status,201);const accepted=await saved.json();assert.equal(accepted.ok,true);assert.deepEqual(JSON.parse(db.prepare('SELECT payload FROM rfqs WHERE id=?').get(accepted.reference).payload).bulkRequirements,rows);
- console.log(JSON.stringify({productionStartup:'passed',templatesCompiled:templates.length,publicAndAdminPages:paths.length,csvWorkflow:'passed',realDataChanged:false,emailSent:false,deploymentPerformed:false,note:'No compilation/build step exists for this Express/EJS app.'}));
+ console.log(JSON.stringify({productionStartup:'passed',templatesCompiled:templates.length,publicAndAdminPages:paths.length,csvWorkflow:'passed',realDataChanged:false,emailSent:false,deploymentPerformed:false,note:'Tailwind CSS is compiled with bun run build; Express/EJS remains server-rendered.'}));
 }finally{
  if(server)await new Promise(resolve=>server.close(resolve));db.close();
  if(!resolve(dataDir).startsWith(resolve(tmpdir())+'/se-production-check-')&&!resolve(dataDir).startsWith(resolve(tmpdir())+'\\se-production-check-'))throw new Error('Unexpected temporary check directory.');

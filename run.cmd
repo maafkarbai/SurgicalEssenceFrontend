@@ -1,13 +1,13 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-where node >nul 2>&1
+where bun >nul 2>&1
 if errorlevel 1 (
-  echo Node.js is required. Install Node.js 22.14 or Node.js 24, then try again.
+  echo Bun 1.4.5 or later is required. Install Bun, then try again.
   pause
   exit /b 1
 )
-node scripts\run-local.js %*
+call bun scripts\run-local.js %*
 if errorlevel 1 (
   echo.
   echo Startup failed. See the message above.
