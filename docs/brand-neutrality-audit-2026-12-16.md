@@ -1,5 +1,7 @@
 # Geographical brand-neutrality audit — 16 December 2026
 
+Deployment follow-up: these website changes are now live. See [production verification and remaining third-party finding](brand-neutrality-production-2026-12-16.md). The original local-audit record follows.
+
 Implemented in the existing local Express/EJS application. No production deployment, remote CMS changes, business-record edits or catalogue publication was performed. This workspace root is not a Git checkout; historical `.repo-*` directories are separate preserved release/diagnostic checkouts, not the running application's source.
 
 ## Scope and evidence
